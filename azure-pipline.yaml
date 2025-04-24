@@ -14,6 +14,10 @@ steps:
       regionName: 'eu-west-1'
       bucketName: $(dev_assets_bucket)
       sourceFolder: '.'
-      globExpressions: '**'
+      globExpressions: |
+        auexch.co/**
+        common/**
+        freedemokit.com/**
+        wincash100.com/**
       createBucket: false
       flattenFolders: false
