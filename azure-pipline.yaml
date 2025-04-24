@@ -1,0 +1,19 @@
+trigger: none
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  dev_assets_bucket: 'dev-assets.sadmincontrol.com'
+
+steps:
+  - task: S3Upload@1
+    inputs:
+      awsCredentials: 'dev-aws'
+      regionName: 'eu-west-1'
+      bucketName: $(dev_assets_bucket)
+      sourceFolder: 'assets'
+      globExpressions: '**'
+      createBucket: false
+      flattenFolders: false
