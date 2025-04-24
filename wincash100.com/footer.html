@@ -1,0 +1,129 @@
+<style>
+  /* Footer styles */
+  .site-footer {
+    padding: 80px 0;
+    background-color: #000;
+  }
+
+  .footer-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 72px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .footer-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+
+  .footer-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #fff !important;
+    font-style: normal;
+  }
+
+  .footer-link {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .footer-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+  }
+
+  .footer-nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .legal-icons {
+    display: flex;
+    gap: 25px;
+  }
+
+  .legal-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  @media (max-width: 640px) {
+    .footer-content {
+      flex-direction: column;
+      gap: 40px;
+      padding: 0 20px;
+    }
+  }
+</style>
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-logo-section">
+      <a href="./landing">
+        <img
+          src="https://s3.eu-west-1.amazonaws.com/dev-assets.sadmincontrol.com/wincash100.com/logo.png"
+          alt="site-logo"
+        />
+      </a>
+    </div>
+
+    <div class="footer-address">
+      <h3 class="footer-heading">Address</h3>
+      <address class="footer-text">
+        <span>13th Street. 47 W 13th St,</span><br />
+        <span>New York, NY 10011</span><br />
+        <a href="mailto:info@email.com" class="footer-link">info@email.com</a
+        ><br />
+        <a href="tel:+18005552565" class="footer-link">+1 800 555 25 65</a>
+      </address>
+    </div>
+
+    <nav class="footer-links">
+      <h3 class="footer-heading">Site Link</h3>
+      <ul class="footer-nav-list">
+        <li><a href="#" class="footer-nav-link">Home</a></li>
+        <li><a href="#" class="footer-nav-link">About Us</a></li>
+        <li><a href="#" class="footer-nav-link">Sports &amp; Gaming</a></li>
+        <li><a href="#" class="footer-nav-link">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-social">
+      <h3 class="footer-heading">Socials</h3>
+      <ul class="footer-nav-list">
+        <li><a href="#" class="footer-nav-link">Facebook</a></li>
+        <li><a href="#" class="footer-nav-link">Twitter</a></li>
+        <li><a href="#" class="footer-nav-link">Dribble</a></li>
+        <li><a href="#" class="footer-nav-link">Instagram</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-legal">
+      <h3 class="footer-heading">Legal Information</h3>
+      <div class="legal-icons">
+        <img
+          src="https://cdn.builder.io/api/v1/image/assets/TEMP/bcaaa86aa0e26c163f98aecf5c4b9d41f89b6fff"
+          alt="Legal Icon 1"
+          class="legal-icon"
+        />
+        <img
+          src="https://cdn.builder.io/api/v1/image/assets/TEMP/8ad0f35c2ebed6618d387534d651201a80429f2f"
+          alt="Legal Icon 2"
+          class="legal-icon"
+        />
+        <img
+          src="https://cdn.builder.io/api/v1/image/assets/TEMP/de689ddd908ccac8b6848295a82fd12b07f8dae4"
+          alt="Legal Icon 3"
+          class="legal-icon"
+        />
+      </div>
+    </div>
+  </div>
+</footer>

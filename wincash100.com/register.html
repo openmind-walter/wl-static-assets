@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WinCash100 - Registration</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff;
+      }
+
+      .page-container {
+        width: 100%;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* Header styles */
+      .main-header {
+        width: 100%;
+        height: 80px;
+        padding: 14px 72px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(180deg, #000 0%, #2c2c2c 100%);
+      }
+
+      .logo {
+        width: 200px;
+        height: 51px;
+        flex-shrink: 0;
+      }
+
+      .auth-buttons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn {
+        cursor: pointer;
+        border: none;
+        font-family: "Poppins", sans-serif;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .btn-primary {
+        width: 100px;
+        padding: 10px;
+        border-radius: 50px;
+        background-color: #ffd400;
+        color: #000 !important;
+        font-size: 14px;
+      }
+
+      /* Main content styles */
+      .main-content {
+        display: flex;
+        width: 100%;
+        padding: 40px 72px;
+      }
+
+      /* Registration section */
+      .registration-section {
+        width: 843px;
+      }
+
+      .registration-container {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .registration-header {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .welcome-title {
+        color: #333;
+        font-size: 32px;
+        font-weight: 500;
+      }
+
+      .login-prompt {
+        display: flex;
+        padding: 2px;
+        align-items: center;
+        gap: 10px;
+        color: #111;
+        font-size: 16px;
+      }
+
+      .text-link {
+        color: #111 !important;
+        text-decoration-line: underline;
+        cursor: pointer;
+      }
+
+      /* Form styles */
+      .registration-form {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+      }
+
+      .form-label {
+        color: #666;
+        font-size: 16px;
+      }
+
+      .form-input {
+        height: 56px;
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid rgba(102, 102, 102, 0.35);
+        padding: 0 16px;
+      }
+
+      .password-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .password-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(102, 102, 102, 0.8);
+        cursor: pointer;
+      }
+
+      .eye-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .toggle-text {
+        font-size: 18px;
+      }
+
+      /* Password requirements */
+      .password-requirements {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .requirements-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .requirement-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .requirement-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background-color: rgba(102, 102, 102, 0.6);
+      }
+
+      .requirement-text {
+        color: rgba(102, 102, 102, 0.6);
+        font-size: 14px;
+      }
+
+      /* Email consent */
+      .email-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .consent-checkbox {
+        width: 24px;
+        height: 24px;
+      }
+
+      .consent-label {
+        color: #333;
+        font-size: 16px;
+      }
+
+      /* Terms text */
+      .terms-text {
+        color: #111;
+        font-size: 16px;
+      }
+
+      /* Form actions */
+      .form-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .create-account-btn {
+        width: 255px;
+      }
+
+      .login-prompt-mobile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #111;
+        font-size: 16px;
+      }
+
+      /* Promo section */
+      .promo-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .promo-content {
+        margin-bottom: 40px;
+      }
+
+      .promo-title {
+        font-family: "Inter", sans-serif;
+        font-size: 32px;
+        color: #000;
+        margin-bottom: 10px;
+        font-weight: normal;
+      }
+
+      .promo-subtitle {
+        font-family: "Inter", sans-serif;
+        font-size: 20px;
+        color: #000;
+      }
+
+      .promo-image-container {
+        position: relative;
+      }
+
+      .games-image {
+        width: 605px;
+        height: 605px;
+      }
+
+      .logo-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .logo-badge {
+        width: 228px;
+        height: 76px;
+        border-radius: 5px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #151618;
+      }
+
+      /* Responsive styles */
+      @media (max-width: 991px) {
+        .main-header {
+          padding-left: 40px;
+          padding-right: 40px;
+        }
+
+        .main-content {
+          flex-direction: column;
+        }
+
+        .registration-section {
+          width: 100%;
+          padding: 40px;
+        }
+
+        .promo-section {
+          min-height: 500px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .main-header {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .registration-section {
+          padding: 20px;
+        }
+
+        .create-account-btn {
+          width: 100%;
+        }
+
+        .promo-image {
+          position: relative;
+          right: 0;
+          margin: 0 auto;
+          max-width: 100%;
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-container">
+      <header class="main-header">
+        <div class="logo-container">
+          <a href="./landing">
+            <img
+              src="https://s3.eu-west-1.amazonaws.com/dev-assets.sadmincontrol.com/wincash100.com/logo.png"
+              alt="site-logo"
+            />
+          </a>
+        </div>
+        <div class="auth-buttons">
+          <a class="btn btn-primary" href="./login">Login</a>
+          <a class="btn btn-primary" href="./register">Register</a>
+        </div>
+      </header>
+      <main class="main-content">
+        <section class="registration-section">
+          <div class="registration-container">
+            <div class="registration-header">
+              <h1 class="welcome-title">Welcome to WinCash100</h1>
+              <p class="login-prompt">
+                Already have an account?
+                <a href="./login" class="text-link">Log in</a>
+              </p>
+            </div>
+
+            <form class="registration-form">
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-input" />
+              </div>
+
+              <div class="form-group">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" class="form-input" />
+              </div>
+
+              <div class="form-group">
+                <div class="password-header">
+                  <label for="password" class="form-label">Password</label>
+                  <div class="password-toggle">
+                    <svg
+                      width="25"
+                      height="24"
+                      viewBox="0 0 25 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="eye-icon"
+                    >
+                      <path
+                        d="M20.0189 4.88109L19.283 4.14515C19.075 3.93716 18.691 3.96917 18.451 4.25711L15.8908 6.80108C14.7388 6.30514 13.4749 6.06514 12.1468 6.06514C8.1947 6.08107 4.77092 8.38504 3.1228 11.6973C3.02677 11.9052 3.02677 12.1612 3.1228 12.3372C3.89073 13.9052 5.04281 15.2012 6.48281 16.1772L4.38682 18.3051C4.14682 18.5451 4.11481 18.9291 4.27485 19.1371L5.0108 19.8731C5.21879 20.081 5.60277 20.049 5.84277 19.7611L19.8907 5.71321C20.1947 5.47334 20.2267 5.08938 20.0187 4.88137L20.0189 4.88109ZM12.9948 9.71298C12.7228 9.64896 12.4349 9.56901 12.1628 9.56901C10.8028 9.56901 9.71489 10.657 9.71489 12.0169C9.71489 12.2889 9.77891 12.5769 9.85887 12.8489L8.78675 13.9049C8.4668 13.345 8.29081 12.7209 8.29081 12.017C8.29081 9.88899 10.0028 8.17697 12.1308 8.17697C12.8349 8.17697 13.4588 8.35295 14.0188 8.67291L12.9948 9.71298Z"
+                        fill="#666666"
+                        fill-opacity="0.8"
+                      ></path>
+                      <path
+                        d="M21.1714 11.6974C20.6114 10.5774 19.8753 9.56945 18.9634 8.75342L15.9874 11.6974V12.0174C15.9874 14.1454 14.2754 15.8574 12.1474 15.8574H11.8274L9.93945 17.7454C10.6435 17.8893 11.3795 17.9854 12.0995 17.9854C16.0516 17.9854 19.4754 15.6814 21.1235 12.3532C21.2675 12.1292 21.2675 11.9053 21.1714 11.6973L21.1714 11.6974Z"
+                        fill="#666666"
+                        fill-opacity="0.8"
+                      ></path>
+                    </svg>
+                    <span class="toggle-text">Hide</span>
+                  </div>
+                </div>
+                <input type="password" id="password" class="form-input" />
+              </div>
+            </form>
+
+            <div class="password-requirements">
+              <div class="requirements-row">
+                <div class="requirement-item">
+                  <div class="requirement-indicator"></div>
+                  <span class="requirement-text">Use 8 or more characters</span>
+                </div>
+                <div class="requirement-item">
+                  <div class="requirement-indicator"></div>
+                  <span class="requirement-text">One special character</span>
+                </div>
+              </div>
+              <div class="requirements-row">
+                <div class="requirement-item">
+                  <div class="requirement-indicator"></div>
+                  <span class="requirement-text">One Uppercase character</span>
+                </div>
+                <div class="requirement-item">
+                  <div class="requirement-indicator"></div>
+                  <span class="requirement-text">One number</span>
+                </div>
+              </div>
+              <div class="requirement-item">
+                <div class="requirement-indicator"></div>
+                <span class="requirement-text">One lowercase character</span>
+              </div>
+            </div>
+
+            <div class="email-consent">
+              <input
+                type="checkbox"
+                id="email-consent-checkbox"
+                class="consent-checkbox"
+                checked
+              />
+              <label for="email-consent-checkbox" class="consent-label">
+                I want to receive emails about the product, feature updates,
+                events, and marketing promotions.
+              </label>
+            </div>
+
+            <p class="terms-text">
+              By creating an account, you agree to the
+              <a href="#" class="text-link">Terms of use</a> and
+              <a href="#" class="text-link">Privacy Policy</a>.
+            </p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary create-account-btn">
+                Create an Account
+              </button>
+              <p class="login-prompt-mobile">
+                Already have an account?
+                <a href="./login" class="text-link">Log in</a>
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="promo-section">
+          <div class="promo-content">
+            <h2 class="promo-title">Your Lucky Link to Winning Big!</h2>
+            <p class="promo-subtitle">More Chances. Bigger Wins!</p>
+          </div>
+
+          <div class="promo-image-container">
+            <img
+              src="https://s3.eu-west-1.amazonaws.com/dev-assets.sadmincontrol.com/wincash100.com/login-img.png"
+              alt="Games"
+              class="games-image"
+            />
+            <div class="logo-overlay">
+              <div class="logo-badge">
+                <a href="./landing">
+                  <img
+                    src="https://s3.eu-west-1.amazonaws.com/dev-assets.sadmincontrol.com/wincash100.com/logo.png"
+                    alt="site-logo"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
