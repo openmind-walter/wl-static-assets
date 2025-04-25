@@ -1,23 +1,66 @@
 trigger: none
 pr: none
 
+parameters:
+  - name: environment
+    displayName: 'Target Environment'
+    type: string
+    default: 'dev'
+    values:
+      - dev
+      - uat
+      - prod
+
 pool:
   vmImage: ubuntu-latest
 
 variables:
   dev_assets_bucket: 'dev-assets.sadmincontrol.com'
+  uat_assets_bucket: 'uat-assets.sadmincontrol.com'
+  prod_assets_bucket: 'assets.sadmincontrol.com'
 
 steps:
-  - task: S3Upload@1
-    inputs:
-      awsCredentials: 'dev-aws'
-      regionName: 'eu-west-1'
-      bucketName: $(dev_assets_bucket)
-      sourceFolder: '.'
-      globExpressions: |
-        auexch.co/**
-        common/**
-        freedemokit.com/**
-        wincash100.com/**
-      createBucket: false
-      flattenFolders: false
+  - ${{ if eq(parameters.environment, 'dev') }}:
+    - task: S3Upload@1
+      inputs:
+        awsCredentials: 'dev-aws'
+        regionName: 'eu-west-1'
+        bucketName: $(dev_assets_bucket)
+        sourceFolder: '.'
+        globExpressions: |
+          auexch.co/**
+          common/**
+          freedemokit.com/**
+          wincash100.com/**
+        createBucket: false
+        flattenFolders: false
+
+  - ${{ if eq(parameters.environment, 'uat') }}:
+    - task: S3Upload@1
+      inputs:
+        awsCredentials: 'uat-aws'
+        regionName: 'eu-west-1'
+        bucketName: $(uat_assets_bucket)
+        sourceFolder: '.'
+        globExpressions: |
+          auexch.co/**
+          common/**
+          freedemokit.com/**
+          wincash100.com/**
+        createBucket: false
+        flattenFolders: false
+
+  - ${{ if eq(parameters.environment, 'prod') }}:
+    - task: S3Upload@1
+      inputs:
+        awsCredentials: 'prod-aws'
+        regionName: 'eu-west-1'
+        bucketName: $(prod_assets_bucket)
+        sourceFolder: '.'
+        globExpressions: |
+          auexch.co/**
+          common/**
+          freedemokit.com/**
+          wincash100.com/**
+        createBucket: false
+        flattenFolders: false
