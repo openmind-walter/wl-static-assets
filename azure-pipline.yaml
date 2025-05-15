@@ -32,6 +32,8 @@ steps:
           common/**
           freedemokit.com/**
           wincash100.com/**
+          betspiper.com/**
+          skrillbet.com/**
         createBucket: false
         flattenFolders: false
 
@@ -47,6 +49,8 @@ steps:
           common/**
           freedemokit.com/**
           wincash100.com/**
+          betspiper.com/**
+          skrillbet.com/**
         createBucket: false
         flattenFolders: false
 
@@ -62,5 +66,7 @@ steps:
           common/**
           freedemokit.com/**
           wincash100.com/**
+          betspiper.com/**
+          skrillbet.com/**
         createBucket: false
         flattenFolders: false
