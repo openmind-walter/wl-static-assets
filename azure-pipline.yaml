@@ -34,6 +34,7 @@ steps:
           wincash100.com/**
           betspiper.com/**
           skrillbet.com/**
+          winfair24.com/**
         createBucket: false
         flattenFolders: false
 
@@ -51,6 +52,7 @@ steps:
           wincash100.com/**
           betspiper.com/**
           skrillbet.com/**
+          winfair24.com/**
         createBucket: false
         flattenFolders: false
 
@@ -68,5 +70,6 @@ steps:
           wincash100.com/**
           betspiper.com/**
           skrillbet.com/**
+          winfair24.com/**
         createBucket: false
         flattenFolders: false
