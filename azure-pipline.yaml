@@ -35,6 +35,7 @@ steps:
           betspiper.com/**
           skrillbet.com/**
           winfair24.com/**
+          funwin100.com/**
         createBucket: false
         flattenFolders: false
 
@@ -53,6 +54,7 @@ steps:
           betspiper.com/**
           skrillbet.com/**
           winfair24.com/**
+          funwin100.com/**
         createBucket: false
         flattenFolders: false
 
@@ -71,5 +73,6 @@ steps:
           betspiper.com/**
           skrillbet.com/**
           winfair24.com/**
+          funwin100.com/**
         createBucket: false
         flattenFolders: false
