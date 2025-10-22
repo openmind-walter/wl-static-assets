@@ -10,6 +10,7 @@ parameters:
       - dev
       - uat
       - prod
+      - sit
 
 pool:
   vmImage: ubuntu-latest
@@ -18,6 +19,7 @@ variables:
   dev_assets_bucket: 'dev-assets.sadmincontrol.com'
   uat_assets_bucket: 'uat-assets.sadmincontrol.com'
   prod_assets_bucket: 'assets.sadmincontrol.com'
+  sit_assets_bucket: 'sit-assets.sadmincontrol.com'
 
 steps:
   - ${{ if eq(parameters.environment, 'dev') }}:
@@ -26,6 +28,25 @@ steps:
         awsCredentials: 'dev-aws'
         regionName: 'eu-west-1'
         bucketName: $(dev_assets_bucket)
+        sourceFolder: '.'
+        globExpressions: |
+          auexch.co/**
+          common/**
+          freedemokit.com/**
+          wincash100.com/**
+          betspiper.com/**
+          skrillbet.com/**
+          winfair24.com/**
+          funwin100.com/**
+        createBucket: false
+        flattenFolders: false
+
+  - ${{ if eq(parameters.environment, 'sit') }}:
+    - task: S3Upload@1
+      inputs:
+        awsCredentials: 'dev-aws'
+        regionName: 'eu-west-1'
+        bucketName: $(sit_assets_bucket)
         sourceFolder: '.'
         globExpressions: |
           auexch.co/**
